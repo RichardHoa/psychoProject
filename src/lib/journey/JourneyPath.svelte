@@ -19,8 +19,6 @@
 		{ label: m.journey_entry_finding(), stepId: 'ai-giup-ban' },
 		{ label: m.journey_entry_in_therapy(), stepId: 'quyen-than-chu' }
 	];
-
-	const totalMinutes = $derived(folders.reduce((sum, folder) => sum + folder.minutes, 0));
 </script>
 
 <div class="fade-in w-full bg-background px-5 pt-6 pb-20 font-body text-text-main select-none">
@@ -31,10 +29,6 @@
 		<div class="mx-auto max-w-30">
 			<WiredDivider stroke="currentColor" class="text-primary" strokeWidth={1.5} roughness={1.5} />
 		</div>
-		<p class="text-sm leading-relaxed text-text-subtle">{m.journey_desc()}</p>
-		<p class="text-sm font-semibold text-primary">
-			{m.journey_total_time({ count: folders.length, minutes: totalMinutes })}
-		</p>
 	</header>
 
 	<!-- 1. WHERE ARE YOU? -->
@@ -65,7 +59,7 @@
 	<section class="mt-9" aria-labelledby="journey-steps">
 		<h3 id="journey-steps" class="text-base font-bold">{m.journey_steps_title()}</h3>
 
-		<ol class="relative mt-4 space-y-3.5">
+		<ol class="relative mt-4 space-y-6">
 			<!-- Hand-drawn feel for the path that joins the step numbers. -->
 			<span
 				class="absolute top-8 bottom-8 left-[1.3rem] border-l-2 border-dashed border-primary/30"
@@ -80,9 +74,9 @@
 							{folder.chapter}
 						</p>
 					{/if}
-					<div class="flex items-start gap-3">
+					<div class="flex items-center gap-3">
 						<span
-							class="relative z-10 mt-3 flex size-[2.6rem] shrink-0 items-center justify-center rounded-full bg-background text-xl font-bold text-primary ring-2 ring-primary/60"
+							class="relative z-10 flex size-[2.6rem] shrink-0 items-center justify-center rounded-full bg-background text-xl font-bold text-primary ring-2 ring-primary/60"
 							aria-hidden="true">{folder.step}</span
 						>
 						<WiredCard
@@ -95,16 +89,8 @@
 						>
 							<span class="sr-only">{m.journey_step({ step: folder.step })}:</span>
 							<span class="flex items-center gap-2">
-								<span class="min-w-0 flex-1">
-									<span class="block text-base leading-snug font-bold text-text-main">
-										{folder.shortTitle}
-									</span>
-									<span class="mt-0.5 line-clamp-2 block text-sm leading-snug text-text-subtle">
-										{folder.summary}
-									</span>
-									<span class="mt-1 block text-sm font-semibold text-primary/80">
-										{m.journey_step_minutes({ minutes: folder.minutes })}
-									</span>
+								<span class="min-w-0 flex-1 text-base leading-snug font-bold text-text-main">
+									{folder.shortTitle}
 								</span>
 								<RoughIcon name="arrow_forward" size={16} stroke="#5A6561" strokeWidth={1.8} />
 							</span>

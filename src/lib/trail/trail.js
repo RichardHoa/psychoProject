@@ -1,18 +1,14 @@
 import { LANDING_PATH } from '$lib/shared/routes.js';
 
 /**
- * One stop on a Trail: a journey step, why it's worth reading, and the section to read first.
+ * One stop on a Trail: a journey step and the section to read first.
  * @typedef {object} TrailStop
  * @property {string} step Journey step id.
  * @property {string} title
- * @property {string} why
- * @property {number} minutes Reading time of the step's short version.
  * @property {{ id: string, title: string }} [section] The section of that step worth reading first.
  *
  * @typedef {object} Trail
  * @property {string} key `<persona>.<concern>`, the value of {@link TRAIL_PARAM}.
- * @property {string} question The question the Trail answers.
- * @property {number} minutes Reading time of every stop together.
  * @property {TrailStop[]} stops
  *
  * Where a step page sits on the visitor's Trail.

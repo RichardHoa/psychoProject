@@ -1,18 +1,16 @@
 /**
  * The Landing picker's content: who the visitor is, what worries them, a short answer they get
  * straight away, and the Trail (2–3 journey steps, in the order worth reading) behind it.
- * Section titles and reading times come from folderData.js, so they can't drift from the steps.
+ * Section titles come from folderData.js, so they can't drift from the steps.
  *
  * @typedef {object} TrailStop
  * @property {string} step Journey step id; every stop in a trail is a different step.
  * @property {string} [section] The section of that step worth reading first.
  * @property {string} title
- * @property {string} why
  *
  * @typedef {object} Concern
  * @property {string} id
  * @property {string} label How the visitor would say it.
- * @property {string} question The question the trail answers, shown while following it.
  * @property {{ title: string, points: string[] }} takeaway
  * @property {boolean} [breathing] Offer the breathing exercise next to the answer.
  * @property {TrailStop[]} stops
@@ -36,7 +34,6 @@ export const PERSONAS = [
 			{
 				id: 'buon-lo',
 				label: 'Mình hay buồn, lo âu hoặc áp lực chuyện học',
-				question: 'Buồn và lo âu có đáng đi tham vấn không?',
 				breathing: true,
 				takeaway: {
 					title: 'Đi tham vấn không có nghĩa là bạn "bị bệnh"',
@@ -50,26 +47,22 @@ export const PERSONAS = [
 					{
 						step: 'than-chu',
 						section: 'khi-nao',
-						title: 'Chuyện của bạn có đáng đi tham vấn?',
-						why: 'Xem chuyện của bạn có nằm trong danh sách không.'
+						title: 'Chuyện của bạn có đáng đi tham vấn?'
 					},
 					{
 						step: 'nha-tham-van',
 						section: 'buoi-dau',
-						title: 'Buổi đầu tiên diễn ra thế nào',
-						why: 'Bớt sợ vì biết trước điều gì sẽ xảy ra.'
+						title: 'Buổi đầu tiên diễn ra thế nào'
 					},
 					{
 						step: 'bao-mat',
-						title: 'Ai sẽ biết những gì bạn kể',
-						why: 'Điều được giữ kín, và khi nào có ngoại lệ.'
+						title: 'Ai sẽ biết những gì bạn kể'
 					}
 				]
 			},
 			{
 				id: 'bo-me-biet',
 				label: 'Mình sợ bố mẹ hoặc thầy cô biết chuyện',
-				question: 'Nhà tham vấn có kể với bố mẹ mình không?',
 				takeaway: {
 					title: 'Điều bạn kể được giữ kín, với vài ngoại lệ',
 					points: [
@@ -82,21 +75,18 @@ export const PERSONAS = [
 					{
 						step: 'bao-mat',
 						section: 'ngoai-le',
-						title: 'Khi nào bí mật có thể được chia sẻ',
-						why: 'Biết chính xác để yên tâm kể.'
+						title: 'Khi nào bí mật có thể được chia sẻ'
 					},
 					{
 						step: 'quyen-than-chu',
 						section: 'muoi-quyen',
-						title: 'Quyền của bạn',
-						why: 'Bạn được hỏi, được từ chối, được đổi người.'
+						title: 'Quyền của bạn'
 					}
 				]
 			},
 			{
 				id: 'to-mo',
 				label: 'Mình chỉ tò mò tham vấn là gì',
-				question: 'Tham vấn thật ra là gì?',
 				takeaway: {
 					title: 'Tham vấn trong 3 câu',
 					points: [
@@ -108,13 +98,11 @@ export const PERSONAS = [
 				stops: [
 					{
 						step: 'than-chu',
-						title: 'Bạn là thân chủ',
-						why: 'Vai trò của bạn trong buổi tham vấn.'
+						title: 'Bạn là thân chủ'
 					},
 					{
 						step: 'nha-tham-van',
-						title: 'Nhà tham vấn sẽ làm gì?',
-						why: 'Và những gì họ không được làm.'
+						title: 'Nhà tham vấn sẽ làm gì?'
 					}
 				]
 			}
@@ -129,7 +117,6 @@ export const PERSONAS = [
 			{
 				id: 'con-khac-la',
 				label: 'Con có dấu hiệu khác lạ (thu mình, cáu gắt, mất ngủ, học sa sút)',
-				question: 'Con thay đổi tính nết, có nên đưa đi tham vấn?',
 				takeaway: {
 					title: 'Những điều bố mẹ có thể làm ngay hôm nay',
 					points: [
@@ -142,26 +129,22 @@ export const PERSONAS = [
 					{
 						step: 'ai-giup-ban',
 						section: 'bon-vai-tro',
-						title: 'Ai có thể giúp con?',
-						why: 'Nhà tham vấn, nhà tâm lý lâm sàng hay bác sĩ tâm thần.'
+						title: 'Ai có thể giúp con?'
 					},
 					{
 						step: 'chon-chuyen-gia',
 						section: 'nen-kiem-tra',
-						title: 'Cách nhận biết nơi uy tín',
-						why: 'Đặc biệt: có kinh nghiệm với lứa tuổi của con.'
+						title: 'Cách nhận biết nơi uy tín'
 					},
 					{
 						step: 'ho-tro-chuyen-nghiep',
-						title: 'Nơi hỗ trợ đáng tin cậy',
-						why: 'Danh sách trung tâm, bệnh viện, can thiệp trẻ.'
+						title: 'Nơi hỗ trợ đáng tin cậy'
 					}
 				]
 			},
 			{
 				id: 'dua-con-den-ai',
 				label: 'Mình không biết nên đưa con đến ai',
-				question: 'Nên đưa con đến nhà tham vấn hay bác sĩ tâm thần?',
 				takeaway: {
 					title: '4 vai trò, nói ngắn gọn',
 					points: [
@@ -174,26 +157,22 @@ export const PERSONAS = [
 				stops: [
 					{
 						step: 'ai-giup-ban',
-						title: 'Ai có thể giúp con?',
-						why: 'Chi tiết từng vai trò và khi nào cần bác sĩ.'
+						title: 'Ai có thể giúp con?'
 					},
 					{
 						step: 'chon-chuyen-gia',
 						section: 'cau-hoi',
-						title: 'Câu nên hỏi khi gọi cho trung tâm',
-						why: 'Mang theo khi liên hệ.'
+						title: 'Câu nên hỏi khi gọi cho trung tâm'
 					},
 					{
 						step: 'ho-tro-chuyen-nghiep',
-						title: 'Nơi hỗ trợ đáng tin cậy',
-						why: 'Có cả trung tâm can thiệp trẻ nếu con còn nhỏ.'
+						title: 'Nơi hỗ trợ đáng tin cậy'
 					}
 				]
 			},
 			{
 				id: 'con-khong-chiu',
 				label: 'Con không chịu đi, hoặc sợ bố mẹ biết chuyện',
-				question: 'Con không muốn đi tham vấn, phải làm sao?',
 				takeaway: {
 					title: 'Để con thấy an toàn khi đi',
 					points: [
@@ -206,27 +185,23 @@ export const PERSONAS = [
 					{
 						step: 'bao-mat',
 						section: 'hoi-dap-bao-mat',
-						title: 'Có nói cho cha mẹ không?',
-						why: 'Điều con được giữ kín và các ngoại lệ.'
+						title: 'Có nói cho cha mẹ không?'
 					},
 					{
 						step: 'quyen-than-chu',
 						section: 'muoi-quyen',
-						title: 'Quyền của con khi đi tham vấn',
-						why: 'Đọc cùng con để con yên tâm.'
+						title: 'Quyền của con khi đi tham vấn'
 					},
 					{
 						step: 'nha-tham-van',
 						section: 'buoi-dau',
-						title: 'Buổi đầu tiên diễn ra thế nào',
-						why: 'Để kể trước cho con nghe.'
+						title: 'Buổi đầu tiên diễn ra thế nào'
 					}
 				]
 			},
 			{
 				id: 'kiem-tra-uy-tin',
 				label: 'Mình muốn kiểm tra một nơi có uy tín không',
-				question: 'Làm sao biết một nơi tham vấn có uy tín?',
 				takeaway: {
 					title: 'Dấu hiệu cảnh báo, nên tránh ngay',
 					points: [
@@ -239,14 +214,12 @@ export const PERSONAS = [
 					{
 						step: 'chon-chuyen-gia',
 						section: 'dau-hieu-canh-bao',
-						title: 'Toàn bộ dấu hiệu cảnh báo',
-						why: 'Những điều nên tránh, và những câu nên hỏi.'
+						title: 'Toàn bộ dấu hiệu cảnh báo'
 					},
 					{
 						step: 'nha-tham-van',
 						section: 'khong-lam',
-						title: 'Điều nhà tham vấn không được làm',
-						why: 'Để nhận ra khi có gì đó không đúng.'
+						title: 'Điều nhà tham vấn không được làm'
 					}
 				]
 			}
@@ -261,7 +234,6 @@ export const PERSONAS = [
 			{
 				id: 'co-hop-khong',
 				label: 'Mình muốn biết nhà tham vấn này có hợp với vấn đề của mình không',
-				question: 'Nhà tham vấn này có hợp với mình không?',
 				takeaway: {
 					title: 'Hỏi họ những câu này trước buổi đầu',
 					points: [
@@ -275,21 +247,18 @@ export const PERSONAS = [
 					{
 						step: 'chon-chuyen-gia',
 						section: 'cau-hoi',
-						title: 'Câu nên hỏi và điểm nên kiểm tra',
-						why: 'Bằng cấp, giấy phép, đào tạo đúng liệu pháp.'
+						title: 'Câu nên hỏi và điểm nên kiểm tra'
 					},
 					{
 						step: 'nha-tham-van',
 						section: 'buoi-dau',
-						title: 'Buổi đầu nên thống nhất những gì',
-						why: 'Khuôn khổ, mục tiêu và kế hoạch.'
+						title: 'Buổi đầu nên thống nhất những gì'
 					}
 				]
 			},
 			{
 				id: 'counselor-hay-bac-si',
 				label: 'Mình không chắc nên gặp counselor, psychologist hay psychiatrist',
-				question: 'Counselor, psychologist hay psychiatrist?',
 				takeaway: {
 					title: 'Khác nhau ở đâu',
 					points: [
@@ -301,21 +270,18 @@ export const PERSONAS = [
 				stops: [
 					{
 						step: 'ai-giup-ban',
-						title: 'Ai có thể giúp bạn?',
-						why: 'Và cách họ phối hợp với nhau.'
+						title: 'Ai có thể giúp bạn?'
 					},
 					{
 						step: 'chon-chuyen-gia',
 						section: 'nen-kiem-tra',
-						title: 'Kiểm tra người bạn định gặp',
-						why: 'Giấy phép, kinh nghiệm với vấn đề của bạn.'
+						title: 'Kiểm tra người bạn định gặp'
 					}
 				]
 			},
 			{
 				id: 'dang-di-khong-on',
 				label: 'Mình đang đi tham vấn nhưng thấy không ổn',
-				question: 'Tham vấn không hiệu quả, mình có quyền gì?',
 				takeaway: {
 					title: 'Bạn có quyền',
 					points: [
@@ -328,14 +294,12 @@ export const PERSONAS = [
 					{
 						step: 'quyen-than-chu',
 						section: 'ung-pho-vi-pham',
-						title: 'Khi quyền của bạn bị vi phạm',
-						why: 'Ba cách phản hồi, từ nhẹ đến mạnh.'
+						title: 'Khi quyền của bạn bị vi phạm'
 					},
 					{
 						step: 'chon-chuyen-gia',
 						section: 'dau-hieu-canh-bao',
-						title: 'Dấu hiệu cảnh báo',
-						why: 'Đối chiếu với trải nghiệm của bạn.'
+						title: 'Dấu hiệu cảnh báo'
 					}
 				]
 			}

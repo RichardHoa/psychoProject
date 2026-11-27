@@ -3,7 +3,6 @@
 	import CatMascot from '$lib/cat/CatMascot.svelte';
 	import { RoughIcon, WiredButton, WiredDivider } from '$lib/ui/wired';
 	import { m } from '$lib/paraglide/messages.js';
-	import TrailHeader from '$lib/trail/TrailHeader.svelte';
 	import {
 		happy,
 		happyAlt,
@@ -24,24 +23,16 @@
 	 * Sections and items carry `id`s, so `/hanh-trinh/<step>#<section>` or `#<item anchor>`
 	 * (used by search results) scrolls straight to them and highlights them via `:target`.
 	 * Where the step sits and where it leads (the Journey's order or the visitor's Trail) all come
-	 * from `nav`; with a `trail`, the Trail header shows above.
+	 * from `nav`.
 	 * @type {{
 	 *   folder: StepPage['folder'],
 	 *   step: number,
 	 *   stepCount: number,
 	 *   detailed: boolean,
-	 *   trail: import('$lib/trail/trail.js').TrailPosition | null,
 	 *   nav: import('$lib/server/content.js').StepNav
 	 * }}
 	 */
-	let { folder, step, stepCount, detailed, trail, nav } = $props();
-
-	const sections = $derived(
-		detailed ? folder.subfolders : folder.subfolders.filter((s) => !s.detailOnly)
-	);
-	const detailOnlySections = $derived(
-		detailed ? [] : folder.subfolders.filter((s) => s.detailOnly)
-	);
+	let { folder, step, stepCount, detailed, nav } = $props();
 
 	// A different cat greets the end of each step; the last one waves goodbye.
 	const STEP_END_POSES = [happy, happyOpenEyes, happyAlt, happyDifferent, happyWaving];
@@ -49,40 +40,16 @@
 		step < stepCount ? STEP_END_POSES[(step - 1) % STEP_END_POSES.length] : happyOpenEyesWaving
 	);
 
+	// Items written only in detail are shown in full in the short version too.
 	/** @param {Item} item */
 	function itemText(item) {
-		return detailed ? (item.detail ?? item.short) : item.short;
+		return detailed ? (item.detail ?? item.short) : (item.short ?? item.detail);
 	}
 </script>
 
 <div class="step-enter w-full bg-background px-5 pt-5 pb-24 font-body text-text-main">
-	<!-- 1. WHERE YOU ARE + THE SHORT / DETAILED SWITCH -->
+	<!-- 1. TITLE + THE SHORT / DETAILED SWITCH -->
 	<header class="space-y-3">
-		{#if trail}
-			<TrailHeader {trail} {detailed} />
-		{/if}
-		<!-- On step 1 the bar would mostly show how far there is to go, so it appears from step 2.
-		     On a Trail the Journey's position would only confuse, so only the Trail header shows. -->
-		{#if nav.position}
-			{@const { step: at, total } = nav.position}
-			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-				<p class="text-sm font-semibold text-primary">
-					{at > 1 ? m.journey_step_of({ step: at, total }) : m.journey_step({ step: at })}
-				</p>
-				{#if at > 1}
-					<span class="flex gap-1" aria-hidden="true">
-						{#each { length: total }, i (i)}
-							<span
-								class="h-1.5 w-4 rounded-full {i < at
-									? 'bg-primary'
-									: 'bg-surface-container-highest'}"
-							></span>
-						{/each}
-					</span>
-				{/if}
-			</div>
-		{/if}
-
 		<h1 class="text-2xl font-bold tracking-tight text-balance">
 			{folder.title}
 		</h1>
@@ -114,7 +81,7 @@
 	</header>
 
 	<!-- 2. SECTIONS: TYPOGRAPHY ONLY, NO BOXES -->
-	{#each sections as subfolder (subfolder.id)}
+	{#each folder.subfolders as subfolder (subfolder.id)}
 		{@const alert = subfolder.tone === 'alert'}
 		<section id={subfolder.id} class="anchor-target mt-14 space-y-4">
 			<div>
@@ -224,25 +191,6 @@
 		</section>
 	{/each}
 
-	<!-- In the short version, say what the detailed one adds instead of hiding it silently. -->
-	{#if nav.detailOnlyHref}
-		<aside class="mt-14 rounded-2xl bg-warm-cream px-4 py-3.5">
-			<p class="text-base leading-relaxed text-text-main">
-				{m.reader_more_in_detailed({
-					sections: detailOnlySections.map((s) => s.title).join(', ')
-				})}
-			</p>
-			<a
-				href={resolve(nav.detailOnlyHref)}
-				data-sveltekit-replacestate
-				class="mt-1.5 inline-flex min-h-12 items-center gap-1 text-base font-semibold text-primary underline underline-offset-4"
-			>
-				{m.reader_open_detailed()}
-				<RoughIcon name="arrow_forward" size={16} class="text-primary" strokeWidth={1.8} />
-			</a>
-		</aside>
-	{/if}
-
 	<!-- 3. WHAT'S NEXT ON THE JOURNEY -->
 	<footer class="mt-16 space-y-5">
 		<div class="mx-auto max-w-35">
@@ -257,41 +205,17 @@
 			class="mx-auto w-fit"
 		/>
 
-		<div class="space-y-1 text-center">
-			{#if nav.upNext}
-				<p class="text-sm font-semibold text-text-subtle">{nav.upNext.caption}</p>
-				<p class="text-base font-semibold text-text-main">{nav.upNext.title}</p>
-				<p class="text-base leading-relaxed text-text-subtle">{nav.upNext.reason}</p>
-			{:else if nav.finished}
-				<p class="text-base font-semibold text-text-main">{nav.finished.title}</p>
-				<p class="text-base leading-relaxed text-text-subtle">{nav.finished.description}</p>
-			{/if}
-		</div>
-
-		<div class="flex gap-3">
+		<div class="space-y-3">
 			<!-- Moving between steps replaces the history entry, so the phone's back gesture from any
 			     step returns to where the visitor entered the steps (usually the Journey). -->
-			{#if nav.prev}
-				<div class="contents" data-sveltekit-replacestate>
-					<WiredButton
-						href={resolve(nav.prev.href)}
-						shape="bar"
-						fill="#FFFFFF"
-						class="min-h-12 flex-1 py-2.5"
-					>
-						<RoughIcon name="arrow_back" size={16} stroke="#242B28" strokeWidth={1.8} />
-						<span class="text-base">{nav.prev.label}</span>
-					</WiredButton>
-				</div>
-			{/if}
 			{#if nav.next}
-				<div class="contents" data-sveltekit-replacestate>
+				<div data-sveltekit-replacestate>
 					<WiredButton
 						href={resolve(nav.next.href)}
 						shape="bar"
 						seed={2}
 						fill="#EAF2EC"
-						class="min-h-12 flex-1 py-2.5"
+						class="min-h-12 w-full px-4 py-2.5"
 					>
 						<span class="text-base font-semibold text-primary">{nav.next.label}</span>
 						<RoughIcon name="arrow_forward" size={16} class="text-primary" strokeWidth={1.8} />
@@ -303,10 +227,23 @@
 					shape="bar"
 					seed={2}
 					fill="#EAF2EC"
-					class="min-h-12 flex-1 py-2.5"
+					class="min-h-12 w-full px-4 py-2.5"
 				>
 					<span class="text-base font-semibold text-primary">{nav.end.label}</span>
 				</WiredButton>
+			{/if}
+			{#if nav.prev}
+				<div data-sveltekit-replacestate>
+					<WiredButton
+						href={resolve(nav.prev.href)}
+						shape="bar"
+						fill="#FFFFFF"
+						class="min-h-12 w-full px-4 py-2.5"
+					>
+						<RoughIcon name="arrow_back" size={16} stroke="#242B28" strokeWidth={1.8} />
+						<span class="text-base">{nav.prev.label}</span>
+					</WiredButton>
+				</div>
 			{/if}
 		</div>
 

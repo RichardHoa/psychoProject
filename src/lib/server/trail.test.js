@@ -101,8 +101,6 @@ describe('getPicker', () => {
 			step: 'ai-giup-ban',
 			section: { id: 'bon-vai-tro', title: '4 vai trò thường gặp' }
 		});
-		const minutes = picker.trail.stops.reduce((sum, s) => sum + s.minutes, 0);
-		expect(picker.trail.minutes).toBe(minutes);
 	});
 
 	it('falls back to the earliest valid stage for unknown or mismatched ids', () => {

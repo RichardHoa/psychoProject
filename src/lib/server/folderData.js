@@ -13,27 +13,24 @@
 
 /**
  * `layout`: plain bullets, numbered steps, or side-by-side pillars. `tone: 'alert'` marks a
- * section of warnings. `detailOnly` sections are shown in the detailed version only.
+ * section of warnings.
  * @typedef {Object} Subfolder
  * @property {string} id
  * @property {string} title
  * @property {string} [desc]
  * @property {'list' | 'steps' | 'pillars'} [layout]
  * @property {'alert'} [tone]
- * @property {boolean} [detailOnly]
  * @property {FolderItem[]} items
  */
 
 /**
- * `chapter` groups consecutive steps under one heading on the journey. `nextReason` is the
- * one-line "why read this next" shown on the previous step.
+ * `chapter` groups consecutive steps under one heading on the journey.
  * @typedef {Object} Folder
  * @property {string} id
  * @property {string} title
  * @property {string} shortTitle
  * @property {string} [chapter]
  * @property {string} summary
- * @property {string} nextReason
  * @property {Subfolder[]} subfolders
  */
 
@@ -46,7 +43,6 @@ export const FOLDERS_DATA = [
 		title: 'Bạn là thân chủ',
 		shortTitle: 'Bạn là thân chủ',
 		summary: 'Người chủ động trong hành trình thay đổi của mình, không phải một "bệnh nhân".',
-		nextReason: 'Bắt đầu từ bạn: vai trò của bạn khi đi tham vấn.',
 		subfolders: [
 			{
 				id: 'vai-tro',
@@ -115,7 +111,6 @@ export const FOLDERS_DATA = [
 				id: 'tam-the',
 				title: 'Tâm thế khi đi tham vấn',
 				desc: 'Vài gợi ý để bạn chuẩn bị trước buổi hẹn.',
-				detailOnly: true,
 				items: [
 					{
 						title: 'Cho phép mình chân thật',
@@ -139,7 +134,6 @@ export const FOLDERS_DATA = [
 		title: 'Ai có thể giúp bạn?',
 		shortTitle: 'Ai có thể giúp bạn?',
 		summary: 'Phân biệt nhà tham vấn, nhà trị liệu, nhà tâm lý lâm sàng và bác sĩ tâm thần.',
-		nextReason: 'Biết ai làm gì để tìm đúng người.',
 		subfolders: [
 			{
 				id: 'bon-vai-tro',
@@ -204,7 +198,6 @@ export const FOLDERS_DATA = [
 		shortTitle: 'Nhà tham vấn làm gì?',
 		chapter: IN_THE_ROOM,
 		summary: 'Những buổi đầu tiên, trong mỗi phiên, và những điều nhà tham vấn KHÔNG làm.',
-		nextReason: 'Xem trước điều gì diễn ra trong phòng tham vấn.',
 		subfolders: [
 			{
 				id: 'buoi-dau',
@@ -336,7 +329,6 @@ export const FOLDERS_DATA = [
 		shortTitle: 'Quyền của bạn',
 		chapter: IN_THE_ROOM,
 		summary: '10 quyền bạn luôn có, và cách lên tiếng khi quyền bị vi phạm.',
-		nextReason: 'Biết quyền của mình trước khi bắt đầu.',
 		subfolders: [
 			{
 				id: 'muoi-quyen',
@@ -423,7 +415,6 @@ export const FOLDERS_DATA = [
 		shortTitle: 'Bảo mật',
 		chapter: IN_THE_ROOM,
 		summary: 'Điều bạn chia sẻ được giữ kín, và 4 trường hợp ngoại lệ.',
-		nextReason: 'Điều bạn chia sẻ được giữ kín đến đâu.',
 		subfolders: [
 			{
 				id: 'nguyen-tac',
@@ -500,7 +491,6 @@ export const FOLDERS_DATA = [
 		title: 'Cách nhận biết nhà chuyên môn uy tín',
 		shortTitle: 'Chọn chuyên gia uy tín',
 		summary: 'Những điểm nên kiểm tra, câu nên hỏi trước khi bắt đầu, và dấu hiệu cảnh báo.',
-		nextReason: 'Tìm người phù hợp và đáng tin cậy.',
 		subfolders: [
 			{
 				id: 'nen-kiem-tra',
@@ -584,7 +574,6 @@ export const FOLDERS_DATA = [
 		shortTitle: 'Nơi bắt đầu tìm',
 		summary:
 			'Danh sách trung tâm và bệnh viện tham vấn tâm lý độc lập, được tổng hợp làm điểm khởi đầu, không phải sự bảo chứng hay hợp tác chính thức từ MÈO.',
-		nextReason: 'Một vài nơi để bạn bắt đầu tìm hỗ trợ.',
 		subfolders: [
 			{
 				id: 'trung-tam-tham-van',

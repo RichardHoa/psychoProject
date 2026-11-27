@@ -30,7 +30,6 @@
 			step={data.step}
 			stepCount={data.stepCount}
 			detailed={data.detailed}
-			trail={data.trail}
 			nav={data.nav}
 		/>
 	{/key}

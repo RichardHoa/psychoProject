@@ -11,5 +11,5 @@ export function load({ params, url }) {
 	const detailed = isDetailed(url);
 	// Arriving from the Landing picker: this step's place on the visitor's Trail.
 	const trail = getTrailPosition(url.searchParams.get(TRAIL_PARAM), params.folder);
-	return { ...page, detailed, trail, nav: stepNav(page, trail, detailed) };
+	return { ...page, detailed, nav: stepNav(page, trail, detailed) };
 }

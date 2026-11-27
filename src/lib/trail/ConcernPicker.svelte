@@ -64,7 +64,6 @@
 		<div class="flex flex-col items-center gap-2 text-center">
 			<CatMascot autoplay={false} restImg={happyWaving} sizeClass="h-24 w-24" sizes="72px" />
 			<h1 class="text-2xl font-bold tracking-tight">{m.picker_title()}</h1>
-			<p class="text-base text-balance text-text-subtle">{m.picker_desc()}</p>
 		</div>
 		<ul class="space-y-4">
 			{#each picker.personas as persona, i (persona.id)}
@@ -105,19 +104,12 @@
 		{/if}
 
 		<div>
-			<p class="text-sm font-semibold text-text-subtle">
-				{m.picker_trail_label({ count: trail.stops.length, minutes: trail.minutes })}
-			</p>
+			<h3 class="text-xl font-bold text-balance">{m.picker_trail_label()}</h3>
 			<ol class="mt-4 space-y-4">
 				{#each trail.stops as stop, i (stop.step)}
 					<li class="flex gap-3 text-base">
 						<span class="font-semibold text-primary">{i + 1}.</span>
-						<span>
-							<span class="block font-semibold">{stop.title}</span>
-							<span class="block text-sm text-text-subtle">
-								{stop.why} · {m.picker_trail_stop_minutes({ minutes: stop.minutes })}
-							</span>
-						</span>
+						<span class="font-semibold">{stop.title}</span>
 					</li>
 				{/each}
 			</ol>

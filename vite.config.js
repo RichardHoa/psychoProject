@@ -17,6 +17,10 @@ export default defineConfig({
 			},
 			// Deployed to Cloudflare Workers; the Worker itself is configured in wrangler.jsonc.
 			adapter: adapter(),
+			// Absolute `/_app/...` asset URLs: Microsoft Clarity replays resolve relative ones against
+			// whatever page the replay is showing, so after a client-side navigation to a nested route
+			// the stylesheets 404 and the recording renders unstyled.
+			paths: { relative: false },
 			// Content Security Policy: SvelteKit adds a per-request nonce (hash when prerendered) to
 			// script-src for its own inline bootstrap script. Styles stay 'unsafe-inline' because
 			// components use style attributes (and SvelteKit then skips style nonces). The clarity.ms

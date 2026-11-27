@@ -1,6 +1,5 @@
 import { FOLDERS_DATA } from './folderData.js';
 import { PERSONAS } from './trailData.js';
-import { readingMinutes } from './content.js';
 import { pickerHref } from '$lib/trail/trail.js';
 
 /**
@@ -15,7 +14,7 @@ import { pickerHref } from '$lib/trail/trail.js';
 const trailKey = (personaId, concernId) => `${personaId}.${concernId}`;
 
 /** @param {StopData} stop @returns {TrailStop} */
-function buildStop({ step, section: sectionId, title, why }) {
+function buildStop({ step, section: sectionId, title }) {
 	const folder = FOLDERS_DATA.find((f) => f.id === step);
 	if (!folder) throw new Error(`Trail stop points at unknown step "${step}"`);
 	const section = sectionId && folder.subfolders.find((s) => s.id === sectionId);
@@ -25,8 +24,6 @@ function buildStop({ step, section: sectionId, title, why }) {
 	return {
 		step,
 		title,
-		why,
-		minutes: readingMinutes(folder, false),
 		...(section && { section: { id: section.id, title: section.title } })
 	};
 }
@@ -36,14 +33,8 @@ const TRAILS = new Map(
 	PERSONAS.flatMap((persona) =>
 		persona.concerns.map((concern) => {
 			const key = trailKey(persona.id, concern.id);
-			const stops = concern.stops.map(buildStop);
 			/** @type {Trail} */
-			const trail = {
-				key,
-				question: concern.question,
-				minutes: stops.reduce((sum, s) => sum + s.minutes, 0),
-				stops
-			};
+			const trail = { key, stops: concern.stops.map(buildStop) };
 			return /** @type {const} */ ([key, trail]);
 		})
 	)

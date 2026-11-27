@@ -4,7 +4,7 @@
 
 	/**
 	 * Box breathing (4 × 5 s: inhale, hold, exhale, rest) in pure CSS: the square, the phase
-	 * labels, the seconds counter and the cycle counter are all animations on one 20 s clock,
+	 * labels and the seconds counter are all animations on one 20 s clock,
 	 * and the pause toggle is a checkbox. Works identically with JavaScript off.
 	 * @type {{
 	 *   doneHref: string,
@@ -15,28 +15,18 @@
 	let { doneHref, onDone, headingTag = 'h1' } = $props();
 
 	const PHASES = [
-		{ id: 'inhale', label: m.breathing_phase_inhale(), tip: m.breathing_tip_inhale() },
-		{ id: 'hold', label: m.breathing_phase_hold(), tip: m.breathing_tip_hold() },
-		{ id: 'exhale', label: m.breathing_phase_exhale(), tip: m.breathing_tip_exhale() },
-		{ id: 'rest', label: m.breathing_phase_rest(), tip: m.breathing_tip_rest() }
+		{ id: 'inhale', label: m.breathing_phase_inhale() },
+		{ id: 'hold', label: m.breathing_phase_hold() },
+		{ id: 'exhale', label: m.breathing_phase_exhale() },
+		{ id: 'rest', label: m.breathing_phase_rest() }
 	];
 </script>
 
-<div class="box-breathing flex flex-col items-center space-y-5 text-center">
-	<div class="space-y-1 pt-1">
-		<span
-			class="sketch-pill inline-flex items-center gap-1 rounded-full bg-warm-sage px-2.5 py-0.5 text-sm font-semibold tracking-wide text-primary uppercase"
-		>
-			<RoughIcon name="spa" size={12} stroke="currentColor" strokeWidth={2} />
-			{m.breathing_badge()}
-		</span>
-		<svelte:element this={headingTag} class="text-xl font-bold text-text-main">
-			{m.breathing_heading()}
-		</svelte:element>
-	</div>
+<div class="box-breathing flex flex-col items-center gap-10 pt-6 text-center">
+	<svelte:element this={headingTag} class="sr-only">{m.breathing_heading()}</svelte:element>
 
 	<!-- The square breathes (grows on inhale, shrinks on exhale) while a dot traces its edges. -->
-	<div class="relative my-2 flex h-48 w-48 items-center justify-center">
+	<div class="relative flex h-60 w-60 items-center justify-center">
 		<div
 			class="square absolute inset-3 rounded-3xl border-2 border-sketch-border"
 			data-testid="breathing-square"
@@ -45,17 +35,17 @@
 		</div>
 
 		<div
-			class="sketch-card relative flex h-32 w-32 flex-col items-center justify-center rounded-2xl bg-white"
+			class="sketch-card relative flex h-36 w-36 flex-col items-center justify-center rounded-2xl bg-white"
 		>
 			<span
-				class="seconds text-[1.875rem]/[2.25rem] font-bold text-text-main tabular-nums"
+				class="seconds text-4xl font-bold text-text-main tabular-nums"
 				data-testid="breathing-seconds"
 				aria-hidden="true"
 			></span>
-			<div class="phases mt-0.5 grid">
+			<div class="phases mt-1 grid">
 				{#each PHASES as phase, i (phase.id)}
 					<span
-						class="phase text-sm font-semibold tracking-wider text-primary uppercase"
+						class="phase text-base font-semibold tracking-wider text-primary uppercase"
 						style:--i={i}>{phase.label}</span
 					>
 				{/each}
@@ -63,21 +53,10 @@
 		</div>
 	</div>
 
-	<div class="space-y-1 px-2">
-		<div class="phases grid">
-			{#each PHASES as phase, i (phase.id)}
-				<p class="phase text-sm font-bold text-text-main" style:--i={i}>{phase.tip}</p>
-			{/each}
-		</div>
-		<p class="text-sm text-text-subtle">
-			{m.breathing_cycle()} <span class="cycles" aria-hidden="true"></span> • {m.breathing_pace()}
-		</p>
-	</div>
-
-	<div class="flex w-full items-center gap-3 pt-1">
+	<div class="flex w-full items-center gap-3">
 		<!-- A checkbox, so pausing needs no JavaScript: `:has(:checked)` pauses every animation. -->
 		<label
-			class="pause-toggle wired wired-button group relative inline-flex flex-1 cursor-pointer items-center justify-center px-3 py-2 select-none"
+			class="pause-toggle wired wired-button group relative inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center px-3 py-2 select-none"
 		>
 			<RoughRect
 				fill="#FAF4E8"
@@ -89,7 +68,7 @@
 			/>
 			<input type="checkbox" class="pause-input sr-only" />
 			<span
-				class="wired-content relative z-10 flex items-center gap-1.5 text-sm font-semibold text-text-main"
+				class="wired-content relative z-10 flex items-center gap-1.5 text-base font-semibold text-text-main"
 			>
 				<span class="when-running flex items-center gap-1.5">
 					<RoughIcon name="pause" size={16} strokeWidth={2} />
@@ -102,8 +81,14 @@
 			</span>
 		</label>
 
-		<WiredButton href={doneHref} onclick={onDone} fill="#EAF2EC" seed={2} class="flex-1 py-2">
-			<span>{m.breathing_done()}</span>
+		<WiredButton
+			href={doneHref}
+			onclick={onDone}
+			fill="#EAF2EC"
+			seed={2}
+			class="min-h-12 flex-1 py-2"
+		>
+			<span class="text-base">{m.breathing_done()}</span>
 		</WiredButton>
 	</div>
 </div>
@@ -200,17 +185,11 @@
 		}
 	}
 
-	/* Seconds left in the phase (5 → 1) and completed cycles, via animated integer counters. */
+	/* Seconds left in the phase (5 → 1), via an animated integer counter. */
 	@property --breath-seconds {
 		syntax: '<integer>';
 		inherits: false;
 		initial-value: 5;
-	}
-
-	@property --breath-cycle {
-		syntax: '<integer>';
-		inherits: false;
-		initial-value: 1;
 	}
 
 	.seconds {
@@ -231,27 +210,8 @@
 		}
 	}
 
-	.cycles {
-		counter-reset: breath-cycle var(--breath-cycle);
-		/* 99 cycles of 20 s, then it starts again at 1. */
-		animation: breath-cycles 1980s steps(99, jump-end) infinite;
-	}
-
-	.cycles::after {
-		content: counter(breath-cycle);
-	}
-
-	@keyframes breath-cycles {
-		from {
-			--breath-cycle: 1;
-		}
-		to {
-			--breath-cycle: 100;
-		}
-	}
-
 	/* Pause / resume. */
-	.box-breathing:has(.pause-input:checked) :is(.square, .dot, .phase, .seconds, .cycles) {
+	.box-breathing:has(.pause-input:checked) :is(.square, .dot, .phase, .seconds) {
 		animation-play-state: paused;
 	}
 
