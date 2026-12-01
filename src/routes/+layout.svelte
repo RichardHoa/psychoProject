@@ -6,7 +6,7 @@
 	import '@fontsource/be-vietnam-pro/600.css';
 	import '@fontsource/be-vietnam-pro/700.css';
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '$lib/assets/favicon.png';
 	import { slideDirection } from '$lib/shared/transitions.js';
 
 	let { children } = $props();
