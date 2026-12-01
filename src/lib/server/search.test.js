@@ -35,6 +35,23 @@ describe('search', () => {
 		expect(search('nha tham van lam gi')[0]).toMatchObject({ id: 'nha-tham-van' });
 	});
 
+	it('finds the Disorders guide by its title', () => {
+		expect(search('roi loan tam than')[0]).toMatchObject({ href: '/roi-loan-tam-than' });
+	});
+
+	it('links a disorder group straight to its place in the Disorders guide', () => {
+		expect(search('lo âu')).toEqual([
+			expect.objectContaining({
+				title: 'Rối loạn lo âu',
+				href: '/roi-loan-tam-than#roi-loan-lo-au'
+			})
+		]);
+	});
+
+	it('finds a disorder group by its English name', () => {
+		expect(search('anxiety')[0]).toMatchObject({ href: '/roi-loan-tam-than#roi-loan-lo-au' });
+	});
+
 	it('requires every word to match', () => {
 		expect(search('bảo mật xyzzy')).toEqual([]);
 	});

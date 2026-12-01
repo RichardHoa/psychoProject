@@ -1,4 +1,5 @@
 <script>
+	import { appHref } from '$lib/shared/appHref.js';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { pushState } from '$app/navigation';
@@ -21,14 +22,14 @@
 
 	// A real link to /tho-vuong (remembering this page for "Done"). With JavaScript it opens the
 	// same exercise as an overlay via shallow routing, keeping the current page underneath.
-	const breathingLink = $derived(resolve(breathingHref(page.url)));
+	const breathingLink = $derived(appHref(breathingHref(page.url)));
 
 	/** @param {MouseEvent} e */
 	function openBreathing(e) {
 		if (page.url.pathname === BREATHING_PATH) return;
 		if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 		e.preventDefault();
-		pushState(resolve(breathingHref(page.url)), {
+		pushState(appHref(breathingHref(page.url)), {
 			breathing: { returnTo: page.url.pathname + page.url.search }
 		});
 	}

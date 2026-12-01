@@ -1,4 +1,5 @@
 <script>
+	import { appHref } from '$lib/shared/appHref.js';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import CatMascot from '$lib/cat/CatMascot.svelte';
@@ -52,7 +53,7 @@
 <section id={PICKER_ANCHOR} class="w-full scroll-mt-4 space-y-8 text-left" aria-live="polite">
 	{#if picker.stage !== 'persona'}
 		<a
-			href={resolve(picker.backHref)}
+			href={appHref(picker.backHref)}
 			class="inline-flex min-h-12 items-center gap-1 text-sm font-semibold text-text-subtle hover:text-primary"
 		>
 			<RoughIcon name="arrow_back" size={16} stroke="#5A6561" strokeWidth={1.8} />
@@ -67,7 +68,7 @@
 		</div>
 		<ul class="space-y-4">
 			{#each picker.personas as persona, i (persona.id)}
-				{@render choiceRow(resolve(pickerHref(persona.id)), i + 5, persona.label, persona.hint)}
+				{@render choiceRow(appHref(pickerHref(persona.id)), i + 5, persona.label, persona.hint)}
 			{/each}
 		</ul>
 	{:else if picker.stage === 'concern'}
@@ -75,7 +76,7 @@
 		<ul class="space-y-4">
 			{#each picker.concerns as concern, i (concern.id)}
 				{@render choiceRow(
-					resolve(pickerHref(picker.persona.id, concern.id)),
+					appHref(pickerHref(picker.persona.id, concern.id)),
 					i + 8,
 					concern.label
 				)}
@@ -96,7 +97,7 @@
 
 		{#if breathing}
 			<a
-				href={resolve(breathingHref(page.url))}
+				href={appHref(breathingHref(page.url))}
 				class="inline-flex min-h-12 items-center text-base font-semibold text-primary underline underline-offset-4"
 			>
 				{m.picker_breathing()}
@@ -116,7 +117,7 @@
 		</div>
 
 		<WiredButton
-			href={resolve(stepHref(trail.stops[0].step, { trail: trail.key }))}
+			href={appHref(stepHref(trail.stops[0].step, { trail: trail.key }))}
 			fill="#EAF2EC"
 			class="min-h-12 w-full px-5 py-3 text-base"
 		>

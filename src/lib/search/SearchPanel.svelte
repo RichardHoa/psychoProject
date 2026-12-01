@@ -1,4 +1,5 @@
 <script>
+	import { appHref } from '$lib/shared/appHref.js';
 	import { resolve } from '$app/paths';
 	import { onMount, untrack } from 'svelte';
 	import { RoughIcon } from '$lib/ui/wired';
@@ -258,7 +259,7 @@
 					{#each results as item (item.id)}
 						<li>
 							<a
-								href={resolve(item.href)}
+								href={appHref(item.href)}
 								class="sketch-card group block rounded-2xl bg-white p-3.5 text-left transition-all"
 							>
 								<span class="mb-1 flex items-center justify-between gap-2">

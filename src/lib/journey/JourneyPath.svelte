@@ -4,7 +4,7 @@
 	import { RoughIcon, WiredButton, WiredCard, WiredDivider } from '$lib/ui/wired';
 	import { happyWaving } from '$lib/cat/index.js';
 	import { m } from '$lib/paraglide/messages.js';
-	import { stepPath } from '$lib/shared/routes.js';
+	import { DISORDERS_PATH, stepPath } from '$lib/shared/routes.js';
 
 	/**
 	 * The guided journey: "where are you?" shortcuts, then every step in reading order. Each step
@@ -99,6 +99,21 @@
 				</li>
 			{/each}
 		</ol>
+	</section>
+
+	<!-- 3. REFERENCE READING, OUTSIDE THE NUMBERED PATH -->
+	<section class="mt-9 space-y-3" aria-labelledby="journey-more">
+		<h3 id="journey-more" class="text-base font-bold">{m.journey_more_title()}</h3>
+		<WiredButton
+			href={resolve(DISORDERS_PATH)}
+			shape="bar"
+			fill="#FFFFFF"
+			seed={11}
+			class="min-h-11 w-full px-4 py-2.5"
+		>
+			<span class="text-sm">{m.disorders_title()}</span>
+			<RoughIcon name="arrow_forward" size={16} class="text-primary" strokeWidth={1.8} />
+		</WiredButton>
 	</section>
 
 	<!-- Said once here rather than at the end of every step. -->

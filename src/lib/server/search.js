@@ -1,5 +1,8 @@
 import { FOLDERS_DATA } from './folderData.js';
+import { DISORDER_GROUPS } from './disorderData.js';
 import { stepHref } from '$lib/journey/reading.js';
+import { DISORDERS_PATH } from '$lib/shared/routes.js';
+import { m } from '$lib/paraglide/messages.js';
 import { foldText } from '$lib/shared/text.js';
 
 /**
@@ -12,22 +15,46 @@ import { foldText } from '$lib/shared/text.js';
  * }} SearchResult
  */
 
+const DISORDERS_CATEGORY = 'Tham khảo';
+
 /**
  * One entry per journey step, matched on the step's big title only (or its short name, the same
- * title as shown in the breadcrumb). Section and item headings and body text are not searched.
+ * title as shown in the breadcrumb), then the Disorders guide and each of its groups (also matched
+ * on the English name). Section and item headings and body text are not searched.
  */
-const INDEX = FOLDERS_DATA.map((folder, index) =>
-	entry(
-		{
-			id: folder.id,
-			title: folder.title,
-			desc: folder.summary,
-			category: `Bước ${index + 1}`,
-			href: stepHref(folder.id)
-		},
-		folder.shortTitle
+const INDEX = [
+	...FOLDERS_DATA.map((folder, index) =>
+		entry(
+			{
+				id: folder.id,
+				title: folder.title,
+				desc: folder.summary,
+				category: `Bước ${index + 1}`,
+				href: stepHref(folder.id)
+			},
+			folder.shortTitle
+		)
+	),
+	entry({
+		id: 'roi-loan-tam-than',
+		title: m.disorders_title(),
+		desc: m.disorders_summary(),
+		category: DISORDERS_CATEGORY,
+		href: DISORDERS_PATH
+	}),
+	...DISORDER_GROUPS.map((group) =>
+		entry(
+			{
+				id: group.id,
+				title: group.title,
+				desc: group.englishName,
+				category: DISORDERS_CATEGORY,
+				href: `${DISORDERS_PATH}#${group.id}`
+			},
+			group.englishName
+		)
 	)
-);
+];
 
 /** @param {SearchResult} result @param {string} [altTitle] Another title to match but not display. */
 function entry(result, altTitle = '') {
@@ -45,8 +72,8 @@ function normalize(text) {
 }
 
 /**
- * Every word of the query must appear in the step title; titles containing the whole query as a
- * phrase rank first, otherwise journey order is kept.
+ * Every word of the query must appear in the title; titles containing the whole query as a
+ * phrase rank first, otherwise index order is kept.
  * @param {string} query
  * @returns {SearchResult[]}
  */

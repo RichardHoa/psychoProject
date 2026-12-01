@@ -9,8 +9,12 @@ The site's front door, at `/trang-chu`: the **Landing picker** alone, filling th
 _Avoid_: Home page, index
 
 **Journey**:
-The guided path through the content: numbered steps in reading order (you are the client → who can help → what happens in the counselling room → choosing a trustworthy professional → where to start looking), plus "Where are you?" shortcuts that start a visitor part-way along. The Journey is its own page (`/hanh-trinh`), and each step page sits under it (`/hanh-trinh/<step>`); "back" or "up" from a step always means the Journey page. Each step page shows its position ("Bước 3 / 7") and ends with the next step and why to read it. In code a step is still a `Folder` in `folderData.js`.
+The guided path through the content: numbered steps in reading order (you are the client → who can help → what happens in the counselling room → choosing a trustworthy professional → where to start looking), plus "Where are you?" shortcuts that start a visitor part-way along. The Journey is its own page (`/hanh-trinh`), and each step page sits under it (`/hanh-trinh/<step>`); "back" or "up" from a step always means the Journey page. Each step page shows its position ("Bước 3 / 7") and ends with the next step and why to read it. The four steps from "what the counsellor does" to choosing a trustworthy professional sit under one chapter, "Điều gì diễn ra trong phòng tham vấn?". In code a step is still a `Folder` in `folderData.js`.
 _Avoid_: Folders, topics, 4-topic hub
+
+**Disorders guide**:
+"Các rối loạn tâm thần" (`/roi-loan-tam-than`): reference reading on groups of mental disorders (DSM-5-TR), each with a short description and examples. It sits outside the **Journey** (no step number, never a **Trail** stop) and is reached from the Journey page or search, so it never reads as the answer to a visitor's worry; it is for understanding, not self-diagnosis.
+_Avoid_: Diagnosis guide, symptom checker, step 8
 
 **Landing picker**:
 The Landing page's "Bạn là ai?" questions, one at a time: who the visitor is (a student who has only heard of counselling on social media, a parent looking for help for their child, or someone who already knows what counselling is), then what is worrying them. Picking a worry shows a short answer straight away and the **Trail** behind it. Each answer is a plain link (`?ban-la=<persona>&lo-ve=<concern>`), so it works without JavaScript and "back" steps back one question; the whole Journey is always one tap away. Its content lives in `trailData.js`.

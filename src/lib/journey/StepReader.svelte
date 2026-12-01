@@ -1,5 +1,5 @@
 <script>
-	import { resolve } from '$app/paths';
+	import { appHref } from '$lib/shared/appHref.js';
 	import CatMascot from '$lib/cat/CatMascot.svelte';
 	import { RoughIcon, WiredButton, WiredDivider } from '$lib/ui/wired';
 	import { m } from '$lib/paraglide/messages.js';
@@ -45,6 +45,12 @@
 	function itemText(item) {
 		return detailed ? (item.detail ?? item.short) : (item.short ?? item.detail);
 	}
+
+	const hasVersions = $derived(
+		folder.subfolders.some((subfolder) =>
+			subfolder.items.some((item) => item.short && item.detail && item.short !== item.detail)
+		)
+	);
 </script>
 
 <div class="step-enter w-full bg-background px-5 pt-5 pb-24 font-body text-text-main">
@@ -53,31 +59,33 @@
 		<h1 class="text-2xl font-bold tracking-tight text-balance">
 			{folder.title}
 		</h1>
-		<p class="text-base text-text-subtle">{folder.summary}</p>
+		<p class="text-base">{folder.summary}</p>
 
 		<!-- Plain links, so the switch works without JavaScript. With it, the page updates in place
 		     and keeps its scroll position. -->
-		<div class="pt-1">
-			<nav
-				aria-label={m.reader_mode_label()}
-				class="sketch-pill inline-flex rounded-2xl bg-white p-1"
-			>
-				{#each [false, true] as isDetailedLink (isDetailedLink)}
-					{@const active = detailed === isDetailedLink}
-					<a
-						href={resolve(isDetailedLink ? nav.versionHrefs.detailed : nav.versionHrefs.short)}
-						aria-current={active ? 'true' : undefined}
-						data-sveltekit-noscroll
-						data-sveltekit-replacestate
-						class="inline-flex min-h-12 items-center rounded-xl px-4 text-base font-semibold transition-colors {active
-							? 'bg-warm-sage text-primary'
-							: 'text-text-subtle hover:text-primary'}"
-					>
-						{isDetailedLink ? m.reader_mode_detailed() : m.reader_mode_short()}
-					</a>
-				{/each}
-			</nav>
-		</div>
+		{#if hasVersions}
+			<div class="pt-1">
+				<nav
+					aria-label={m.reader_mode_label()}
+					class="sketch-pill inline-flex rounded-2xl bg-white p-1"
+				>
+					{#each [false, true] as isDetailedLink (isDetailedLink)}
+						{@const active = detailed === isDetailedLink}
+						<a
+							href={appHref(isDetailedLink ? nav.versionHrefs.detailed : nav.versionHrefs.short)}
+							aria-current={active ? 'true' : undefined}
+							data-sveltekit-noscroll
+							data-sveltekit-replacestate
+							class="inline-flex min-h-12 items-center rounded-xl px-4 text-base font-semibold transition-colors {active
+								? 'bg-warm-sage text-primary'
+								: 'text-text-subtle hover:text-primary'}"
+						>
+							{isDetailedLink ? m.reader_mode_detailed() : m.reader_mode_short()}
+						</a>
+					{/each}
+				</nav>
+			</div>
+		{/if}
 	</header>
 
 	<!-- 2. SECTIONS: TYPOGRAPHY ONLY, NO BOXES -->
@@ -96,7 +104,7 @@
 					<span>{subfolder.title}</span>
 				</h2>
 				{#if subfolder.desc}
-					<p class="mt-1 text-base text-text-subtle">{subfolder.desc}</p>
+					<p class="mt-1 text-base">{subfolder.desc}</p>
 				{/if}
 			</div>
 
@@ -123,9 +131,9 @@
 									seed={i + 3}
 								/>
 							</div>
-							<p class="text-base font-medium">{item.title}</p>
+							<p class="text-base font-semibold">{item.title}</p>
 							{#if text}
-								<p class="text-base">{text}</p>
+								<p class="text-base leading-relaxed">{text}</p>
 							{/if}
 						</li>
 					{/each}
@@ -154,16 +162,16 @@
 								></span>
 							{/if}
 
-							<div class="min-w-0 flex-1 space-y-1">
+							<div class="min-w-0 flex-1 space-y-0.5">
 								<p
-									class="text-base {text || item.link ? 'font-medium' : ''} {item.isAlert
+									class="text-base {roomy ? 'font-semibold' : ''} {item.isAlert
 										? 'text-emergency-red'
 										: 'text-text-main'}"
 								>
 									{item.title}
 								</p>
 								{#if text}
-									<p class="text-base">{text}</p>
+									<p class="text-base leading-relaxed">{text}</p>
 								{/if}
 								{#if item.link}
 									<div class="pt-1.5">
@@ -211,7 +219,7 @@
 			{#if nav.next}
 				<div data-sveltekit-replacestate>
 					<WiredButton
-						href={resolve(nav.next.href)}
+						href={appHref(nav.next.href)}
 						shape="bar"
 						seed={2}
 						fill="#EAF2EC"
@@ -223,7 +231,7 @@
 				</div>
 			{:else}
 				<WiredButton
-					href={resolve(nav.end.href)}
+					href={appHref(nav.end.href)}
 					shape="bar"
 					seed={2}
 					fill="#EAF2EC"
@@ -235,7 +243,7 @@
 			{#if nav.prev}
 				<div data-sveltekit-replacestate>
 					<WiredButton
-						href={resolve(nav.prev.href)}
+						href={appHref(nav.prev.href)}
 						shape="bar"
 						fill="#FFFFFF"
 						class="min-h-12 w-full px-4 py-2.5"
@@ -251,7 +259,7 @@
 			<div class="space-y-1 text-center">
 				{#each nav.links as link (link.href)}
 					<a
-						href={resolve(link.href)}
+						href={appHref(link.href)}
 						class="mx-auto flex min-h-12 w-fit items-center text-base font-semibold text-primary underline underline-offset-4"
 					>
 						{link.label}

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { getFolder, stepNav } from './content.js';
+import { getFolder, listFolders, stepNav } from './content.js';
 import { getTrailPosition } from './trail.js';
+
+describe('the Journey', () => {
+	it('groups the four "in the counselling room" steps under one chapter', () => {
+		const inTheRoom = listFolders()
+			.filter((f) => f.chapter === 'Điều gì diễn ra trong phòng tham vấn?')
+			.map((f) => f.id);
+		expect(inTheRoom).toEqual(['nha-tham-van', 'quyen-than-chu', 'bao-mat', 'chon-chuyen-gia']);
+	});
+});
 
 describe('step navigation on the Journey', () => {
 	/** @param {string} id @param {boolean} [detailed] */

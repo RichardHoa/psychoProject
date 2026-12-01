@@ -53,7 +53,7 @@ export const FOLDERS_DATA = [
 						title: 'Người chủ động, không phải "bệnh nhân"',
 						short: 'Bạn cùng tham gia vào quá trình thay đổi, không chỉ ngồi chờ được chữa.',
 						detail:
-							'Thân chủ (client) là người sử dụng dịch vụ tham vấn hoặc trị liệu và chủ động tham gia vào quá trình thay đổi của chính mình, không chỉ là một "bệnh nhân" thụ động chờ được chữa trị.'
+							'Thân chủ (client) là người sử dụng dịch vụ tham vấn/trị liệu và chủ động tham gia vào quá trình thay đổi, không chỉ là "bệnh nhân" thụ động.'
 					},
 					{
 						title: 'Người hiểu rõ nhất cuộc đời bạn',
@@ -75,16 +75,16 @@ export const FOLDERS_DATA = [
 				desc: 'Không cần đợi đến lúc "đủ nặng" mới được tìm hỗ trợ.',
 				items: [
 					{
-						title: 'Khó khăn về cảm xúc',
+						title: 'Khó khăn cảm xúc',
 						detail:
 							'Buồn bã, bực bội, trống rỗng kéo dài, hoặc cảm xúc lên xuống khiến bạn khó kiểm soát.'
 					},
 					{
-						title: 'Mâu thuẫn trong các mối quan hệ',
+						title: 'Mâu thuẫn trong mối quan hệ',
 						detail: 'Với gia đình, người yêu, bạn bè hay đồng nghiệp.'
 					},
 					{
-						title: 'Khủng hoảng trong cuộc sống',
+						title: 'Khủng hoảng cuộc sống',
 						detail:
 							'Mất mát, chia tay, mất việc, chuyển nơi ở, hay những biến cố khiến bạn chao đảo.'
 					},
@@ -98,11 +98,11 @@ export const FOLDERS_DATA = [
 						detail: 'Khi bạn đứng trước một lựa chọn quan trọng và cần một góc nhìn rõ ràng hơn.'
 					},
 					{
-						title: 'Muốn hiểu rõ bản thân hơn',
+						title: 'Muốn hiểu rõ bản thân',
 						detail: 'Bạn không cần đang "có vấn đề" mới được đi tham vấn.'
 					},
 					{
-						title: 'Muốn cải thiện các mối quan hệ và chất lượng sống',
+						title: 'Muốn cải thiện quan hệ và chất lượng sống',
 						detail: 'Tham vấn cũng là một cách chăm sóc bản thân chủ động.'
 					}
 				]
@@ -144,25 +144,25 @@ export const FOLDERS_DATA = [
 						title: 'Nhà tham vấn (Counselor)',
 						short: 'Hỗ trợ khó khăn về cảm xúc, các mối quan hệ, sự thích nghi.',
 						detail:
-							'Chuyên viên được đào tạo để hỗ trợ thân chủ gặp khó khăn về mặt cảm xúc, các mối quan hệ, sự thích nghi, v.v. Phạm vi đào tạo và chuyên môn của từng nhà tham vấn có thể khác nhau.'
+							'Chuyên viên được đào tạo để hỗ trợ thân chủ gặp khó khăn về mặt cảm xúc, các mối quan hệ, thích nghi, v.v. Phạm vi đào tạo và chuyên môn của từng nhà tham vấn có thể khác nhau.'
 					},
 					{
 						title: 'Nhà trị liệu (Therapist)',
 						short: 'Tên gọi chung cho người cung cấp hỗ trợ trị liệu.',
 						detail:
-							'Một thuật ngữ bao quát, dùng để chỉ chuyên gia cung cấp hỗ trợ trị liệu, bao gồm counselor (chuyên viên tham vấn), psychologist (nhà tâm lý học), psychotherapist (nhà trị liệu tâm lý)... Hãy hỏi về nền tảng chuyên môn, quá trình đào tạo và đăng ký hành nghề của người đó để hiểu rõ mình đang làm việc với ai và có thể kỳ vọng điều gì.'
+							'Một thuật ngữ bao quát, dùng để chỉ chuyên gia cung cấp hỗ trợ trị liệu, bao gồm counselor (chuyên viên tham vấn), psychologist (nhà tâm lý học), psychotherapist (nhà trị liệu tâm lý),... Cần hỏi về nền tảng chuyên môn, quá trình đào tạo và đăng ký hành nghề của người đó để hiểu rõ mình đang làm việc với ai và có thể kỳ vọng điều gì.'
 					},
 					{
 						title: 'Nhà tâm lý lâm sàng (Clinical Psychologist)',
 						short: 'Đánh giá, chẩn đoán và thực hành trị liệu tâm lý.',
 						detail:
-							'Chuyên viên tâm lý được đào tạo về mặt lâm sàng. Có thể đánh giá, chẩn đoán và thực hành các liệu pháp trị liệu; có thể trị liệu cá nhân, cặp đôi hay hệ thống gia đình.'
+							'Chuyên viên tâm lý được đào tạo về mặt lâm sàng. Có thể đánh giá, chẩn đoán và thực hành các liệu pháp trị liệu. Có thể thực hành trị liệu cá nhân, cặp đôi hay hệ thống gia đình.'
 					},
 					{
 						title: 'Bác sĩ tâm thần (Psychiatrist)',
 						short: 'Bác sĩ y khoa, được quyền kê thuốc.',
 						detail:
-							'Bác sĩ y khoa đã được đào tạo chuyên sâu về sức khỏe tâm thần, được quyền kê thuốc để điều trị các bệnh tâm thần. Vai trò của họ là chẩn đoán và quản lý các vấn đề sức khỏe tâm thần dưới góc độ y khoa.'
+							'Bác sĩ y khoa đã được đào tạo chuyên sâu về sức khỏe tâm thần, được quyền kê thuốc để điều trị các bệnh tâm thần. Vai trò chẩn đoán và quản lý các vấn đề sức khỏe tâm thần dưới góc độ y khoa.'
 					}
 				]
 			},
@@ -174,7 +174,7 @@ export const FOLDERS_DATA = [
 						title: 'Một đội ngũ chăm sóc',
 						short: 'Nhà tâm lý, nhà tham vấn và bác sĩ tâm thần có thể cùng hỗ trợ một người.',
 						detail:
-							'Nhà tâm lý lâm sàng và chuyên viên tham vấn có thể phối hợp làm việc cùng bác sĩ tâm thần như một phần của đội ngũ chăm sóc cho người bệnh.'
+							'Nhà tâm lý lâm sàng và chuyên viên tham vấn cũng có thể phối hợp làm việc cùng bác sĩ tâm thần như một phần của đội ngũ chăm sóc cho bệnh nhân.'
 					},
 					{
 						title: 'Khi nào cần gặp bác sĩ tâm thần?',
@@ -183,7 +183,7 @@ export const FOLDERS_DATA = [
 							'Việc gặp bác sĩ tâm thần là cần thiết khi thuốc là một phần quan trọng của quá trình điều trị. Chỉ bác sĩ mới được kê đơn và điều chỉnh thuốc, nên đừng tự ý ngưng thuốc khi chưa trao đổi với bác sĩ.'
 					},
 					{
-						title: 'Tâm lý gia tập sự',
+						title: 'Tâm lý gia tập sự có hướng dẫn',
 						short: 'Người đang thực tập, làm việc dưới sự hướng dẫn của người giám sát.',
 						detail:
 							'Tâm lý gia tập sự là người đang trong quá trình đào tạo, thực hành dưới sự hướng dẫn và giám sát của chuyên gia có kinh nghiệm. Bạn có quyền hỏi ai là người giám sát họ.'
@@ -202,37 +202,35 @@ export const FOLDERS_DATA = [
 			{
 				id: 'buoi-dau',
 				title: 'Trong những buổi đầu tiên',
-				desc: 'Nhà tham vấn thường trao đổi với bạn về:',
+				desc: 'Khi tiếp nhận ca và trong những phiên đầu tiên, nhà tham vấn thường sẽ trao đổi với thân chủ về những nội dung như:',
 				layout: 'steps',
 				items: [
 					{
 						title: 'Khuôn khổ làm việc',
 						short: 'Vai trò của mỗi bên, chi phí, thời lượng và cách làm việc.',
-						detail:
-							'Vai trò của từng bên, chi phí, thời lượng mỗi phiên và cách hai bên sẽ làm việc với nhau.'
+						detail: 'Vai trò của từng bên, chi phí, thời lượng và cách làm việc.'
 					},
 					{
 						title: 'Bảo mật và giới hạn bảo mật',
 						short: 'Điều gì được giữ kín, và khi nào có ngoại lệ.',
-						detail:
-							'Nhà tham vấn giải thích nguyên tắc bảo mật và những giới hạn của bảo mật trong tham vấn tâm lý.'
+						detail: 'Giải thích nguyên tắc bảo mật và giới hạn của bảo mật trong tham vấn tâm lý.'
 					},
 					{
 						title: 'Lý do bạn đến',
 						short: 'Điều khiến bạn tìm đến, và tình trạng hiện tại của bạn.',
 						detail:
-							'Lý do bạn đến tham vấn, cùng những thông tin liên quan đến sức khỏe của bạn như cảm xúc, suy nghĩ, hành vi, các mối quan hệ và hoàn cảnh sống.'
+							'Lý do thân chủ đến tham vấn và những thông tin liên quan đến tình trạng sức khoẻ của thân chủ như cảm xúc, suy nghĩ, hành vi, các mối quan hệ và hoàn cảnh sống.'
 					},
 					{
 						title: 'Mức độ an toàn',
 						short: 'Đánh giá an toàn, đặc biệt khi có nguy cơ tự hại.',
 						detail:
-							'Nhà tham vấn đánh giá mức độ an toàn, đặc biệt khi nhận thấy bạn có nguy cơ tự hại hay tự sát.'
+							'Đánh giá mức độ an toàn, đặc biệt khi nhà tham vấn nhận thấy thân chủ có nguy cơ tự hại hay tự sát.'
 					},
 					{
 						title: 'Mục tiêu và kế hoạch',
 						short: 'Cùng bạn thống nhất mục tiêu và lên kế hoạch.',
-						detail: 'Hai bên cùng thống nhất mục tiêu làm việc và lên kế hoạch để đạt được chúng.'
+						detail: 'Cùng thân chủ thống nhất mục tiêu làm việc và lên kế hoạch.'
 					}
 				]
 			},
@@ -244,25 +242,25 @@ export const FOLDERS_DATA = [
 						title: 'Lắng nghe và đặt câu hỏi',
 						short: 'Giúp bạn làm rõ cảm xúc và nhu cầu của mình.',
 						detail:
-							'Nhà tham vấn lắng nghe bạn, phản hồi hay đặt câu hỏi khi cần thiết để giúp bạn làm rõ cảm xúc và nhu cầu của bản thân, trong một không gian không phán xét.'
+							'Nhà tham vấn sẽ lắng nghe thân chủ và phản hồi hay đặt câu hỏi khi cần thiết để giúp thân chủ làm rõ cảm xúc và nhu cầu của bản thân, trong một không gian không phán xét.'
 					},
 					{
 						title: 'Xây dựng kỹ năng',
 						short: 'Điều tiết cảm xúc, giao tiếp, nhận diện các vòng lặp.',
 						detail:
-							'Nhà tham vấn có thể giúp bạn xây dựng những kỹ năng như điều tiết cảm xúc, giao tiếp, nhận diện những vòng lặp về suy nghĩ - cảm xúc - hành vi, v.v.'
+							'Nhà tham vấn còn có thể giúp thân chủ xây dựng những kỹ năng như điều tiết cảm xúc, giao tiếp, nhận diện những vòng lặp về suy nghĩ - cảm xúc - hành vi, v.v.'
 					},
 					{
 						title: 'Bài tập giữa các phiên',
 						short: 'Để bạn tự luyện tập và dần tự chủ hơn.',
 						detail:
-							'Những bài tập thực hành (ví dụ: nhật ký cảm xúc, bài tập hít thở) để bạn tự luyện tập giữa các phiên và dần trở nên tự chủ hơn khi gặp khó khăn trong cuộc sống.'
+							'Những bài tập thực hành (ví dụ: nhật ký cảm xúc, bài tập hít thở) để thân chủ có thể tự luyện tập giữa các phiên và dần trở nên tự chủ hơn khi gặp những khó khăn trong cuộc sống.'
 					},
 					{
 						title: 'Làm việc với gia đình khi cần',
 						short: 'Để bạn được hỗ trợ toàn diện hơn.',
 						detail:
-							'Khi cần thiết, nhà tham vấn có thể làm việc với gia đình và các bên liên quan để bạn nhận được sự hỗ trợ toàn diện hơn bên ngoài phòng tham vấn.'
+							'Khi cần thiết, nhà tham vấn cũng có thể làm việc với gia đình và các bên liên quan để thân chủ nhận được sự hỗ trợ một cách toàn diện hơn bên ngoài phòng tham vấn.'
 					}
 				]
 			},
@@ -274,50 +272,50 @@ export const FOLDERS_DATA = [
 						title: 'Theo dõi tiến triển',
 						short: 'Cùng bạn nhìn lại và điều chỉnh kế hoạch khi cần.',
 						detail:
-							'Nhà tham vấn theo dõi tiến triển và trao đổi với bạn để điều chỉnh kế hoạch nếu cần.'
+							'Nhà tham vấn sẽ theo dõi tiến triển và trao đổi với thân chủ để điều chỉnh kế hoạch nếu cần.'
 					},
 					{
 						title: 'Chuyển ca khi cần',
 						short: 'Giới thiệu bạn đến người phù hợp hơn khi vượt quá chuyên môn.',
 						detail:
-							'Khi nhận thấy tình trạng của bạn vượt quá năng lực chuyên môn của mình, nhà tham vấn sẽ đề xuất chuyển ca (ví dụ đến bác sĩ tâm thần) nhằm bảo vệ quyền lợi và lợi ích của bạn.'
+							'Khi nhận thấy tình trạng của thân chủ vượt quá năng lực chuyên môn của mình, nhà tham vấn sẽ đề xuất chuyển ca (ví dụ đến bác sĩ tâm thần) nhằm bảo vệ quyền lợi và lợi ích của thân chủ khi sử dụng dịch vụ.'
 					}
 				]
 			},
 			{
 				id: 'khong-lam',
 				title: 'Nhà tham vấn KHÔNG làm gì?',
-				desc: 'Một nhà tham vấn có năng lực chuyên môn và đạo đức sẽ không:',
+				desc: 'Một nhà tham vấn thực hành có năng lực chuyên môn và đạo đức sẽ không thực hiện những điều sau:',
 				tone: 'alert',
 				items: [
 					{
-						title: 'Quyết định thay cho bạn',
+						title: 'Quyết định thay cho thân chủ',
 						detail:
-							'Quyền tự quyết của bạn cần được tôn trọng, trừ khi nhà tham vấn nhận thấy bạn có nguy cơ gây hại cho bản thân hay người khác.'
+							'Quyền tự quyết của thân chủ cần được tôn trọng, trừ khi nhà tham vấn nhận thấy thân chủ có nguy cơ gây hại cho bản thân hay người khác.'
 					},
 					{
-						title: 'Ép bạn làm theo quan điểm cá nhân',
+						title: 'Ép thân chủ làm theo quan điểm cá nhân của nhà tham vấn',
 						detail:
-							'Quan điểm của bạn, kể cả niềm tin tôn giáo và giá trị cá nhân, cần được tôn trọng, ngay cả khi nhà tham vấn không đồng tình.'
+							'Cần tôn trọng quan điểm của thân chủ, kể cả niềm tin tôn giáo và giá trị cá nhân, ngay cả khi nhà tham vấn không đồng tình với điều đó.'
 					},
 					{
 						title: 'Hứa chắc chắn chữa khỏi',
 						detail:
-							'Nhà tham vấn cần rõ ràng và minh bạch về phác đồ điều trị và mục tiêu làm việc với bạn.'
+							'Nhà tham vấn cần rõ ràng và minh bạch về phác đồ điều trị và mục tiêu làm việc với thân chủ.'
 					},
 					{
-						title: 'Xúc phạm, đe dọa hoặc làm nhục bạn',
+						title: 'Xúc phạm, đe dọa hoặc làm nhục thân chủ',
 						detail: 'Kể cả chế giễu hay thao túng tâm lý (gaslighting).'
 					},
 					{
-						title: 'Có quan hệ tình cảm, tình dục hoặc tài chính với bạn',
+						title: 'Có quan hệ tình cảm, tình dục hoặc tài chính với thân chủ',
 						detail:
 							'Mối quan hệ giữa nhà tham vấn và thân chủ là mối quan hệ trị liệu; nếu xuất hiện thêm một mối quan hệ khác sẽ có nguy cơ ảnh hưởng đến quá trình trị liệu.'
 					},
 					{
-						title: 'Dùng câu chuyện của bạn để quảng cáo',
+						title: 'Dùng câu chuyện của thân chủ để quảng cáo',
 						detail:
-							'Khi chưa có sự đồng thuận của bạn. Ưu tiên hàng đầu của nhà tham vấn và các dịch vụ tham vấn nói chung là bảo mật thông tin của thân chủ.'
+							'Khi chưa được sự đồng thuận từ phía thân chủ. Ưu tiên hàng đầu của nhà tham vấn và các dịch vụ tham vấn nói chung nên là việc bảo mật thông tin của thân chủ.'
 					}
 				]
 			}
@@ -333,20 +331,19 @@ export const FOLDERS_DATA = [
 			{
 				id: 'muoi-quyen',
 				title: '10 quyền của thân chủ',
-				desc: 'Khi đi tham vấn, bạn có quyền:',
+				desc: 'Thân chủ có quyền:',
 				items: [
 					{
-						title: 'Được tôn trọng và không bị kỳ thị',
-						detail:
-							'Bất kể bạn là ai: giới tính, xu hướng tính dục, tín ngưỡng, xuất thân hay hoàn cảnh.'
+						title: 'Được tôn trọng và không bị kỳ thị bất kể họ là ai',
+						detail: 'Dù là giới tính, xu hướng tính dục, tín ngưỡng, xuất thân hay hoàn cảnh.'
 					},
 					{
-						title: 'Được biết bằng cấp, kinh nghiệm của chuyên gia',
+						title: 'Được biết bằng cấp, kinh nghiệm và năng lực chuyên môn của nhà tham vấn',
 						detail:
 							'Bạn có quyền hỏi về bằng cấp, kinh nghiệm, năng lực chuyên môn và phương pháp mà nhà tham vấn sử dụng.'
 					},
 					{
-						title: 'Được giải thích về liệu pháp, chi phí và thời lượng',
+						title: 'Được giải thích về các liệu pháp, chi phí và thời lượng tham vấn',
 						detail:
 							'Trước khi bắt đầu, kể cả chính sách hủy hoặc dời buổi. Bạn chỉ tham gia khi đã hiểu rõ và tự nguyện đồng ý.'
 					},
@@ -355,7 +352,7 @@ export const FOLDERS_DATA = [
 						detail: 'Bạn có thể hỏi hồ sơ của mình được lưu ở đâu và ai được tiếp cận.'
 					},
 					{
-						title: 'Được biết khi nào bảo mật có thể bị phá vỡ',
+						title: 'Được biết những trường hợp bảo mật có nguy cơ bị phá vỡ',
 						detail: 'Xem bước "Bảo mật" để biết 4 trường hợp ngoại lệ.'
 					},
 					{
@@ -363,7 +360,7 @@ export const FOLDERS_DATA = [
 						detail: 'Bất cứ lúc nào bạn thấy chưa rõ mình đang ở đâu hay vì sao làm điều gì.'
 					},
 					{
-						title: 'Được từ chối một liệu pháp, hoạt động hay bài tập',
+						title: 'Được từ chối thực hiện một liệu pháp, hoạt động hay bài tập',
 						detail: 'Kể cả không trả lời một câu hỏi khi bạn chưa thấy thoải mái.'
 					},
 					{
@@ -424,7 +421,7 @@ export const FOLDERS_DATA = [
 						title: 'Điều bạn chia sẻ được giữ kín',
 						short: 'Chỉ được tiết lộ khi bạn cho phép.',
 						detail:
-							'Bảo mật là một trong những nguyên tắc nền tảng của tham vấn tâm lý. Những thông tin bạn chia sẻ trong quá trình trị liệu sẽ không được tiết lộ, trừ khi có sự cho phép của bạn.'
+							'Bảo mật là một trong những nguyên tắc nền tảng của tham vấn tâm lý. Những thông tin được thân chủ chia sẻ trong quá trình trị liệu sẽ không được tiết lộ, trừ khi có sự cho phép của thân chủ.'
 					},
 					{
 						title: 'Không tiết lộ cho bên thứ ba',
@@ -443,15 +440,15 @@ export const FOLDERS_DATA = [
 			{
 				id: 'ngoai-le',
 				title: '4 trường hợp ngoại lệ',
-				desc: 'Nhà tham vấn có thể phải chia sẻ thông tin khi:',
+				desc: 'Những trường hợp mà nhà tham vấn có thể phải chia sẻ thông tin và phá vỡ bảo mật bao gồm:',
 				items: [
 					{
-						title: 'Bạn có nguy cơ gây hại cho bản thân',
+						title: 'Thân chủ có nguy cơ gây hại đối với bản thân',
 						detail: 'Ví dụ khi có kế hoạch, ý định hoặc hành vi tự hại, tự sát.',
 						isAlert: true
 					},
 					{
-						title: 'Có nguy cơ gây hại cho người khác',
+						title: 'Có nguy cơ gây hại đối với người khác',
 						detail: 'Khi có đe dọa trực tiếp đến tính mạng hoặc sự an toàn của người xung quanh.',
 						isAlert: true
 					},
@@ -490,6 +487,7 @@ export const FOLDERS_DATA = [
 		id: 'chon-chuyen-gia',
 		title: 'Cách nhận biết nhà chuyên môn uy tín',
 		shortTitle: 'Chọn chuyên gia uy tín',
+		chapter: IN_THE_ROOM,
 		summary: 'Những điểm nên kiểm tra, câu nên hỏi trước khi bắt đầu, và dấu hiệu cảnh báo.',
 		subfolders: [
 			{
@@ -499,15 +497,12 @@ export const FOLDERS_DATA = [
 					{ title: 'Danh tính và cơ sở làm việc rõ ràng' },
 					{ title: 'Bằng cấp có uy tín' },
 					{ title: 'Được đào tạo đúng liệu pháp đang thực hành' },
-					{ title: 'Có kinh nghiệm với vấn đề và nhóm tuổi của bạn' },
-					{
-						title: 'Có giấy phép hoặc đăng ký hành nghề',
-						detail: 'Khi pháp luật yêu cầu.'
-					},
+					{ title: 'Có kinh nghiệm với vấn đề và nhóm tuổi của thân chủ' },
+					{ title: 'Có giấy phép hoặc đăng ký hành nghề khi pháp luật yêu cầu' },
 					{ title: 'Giải thích rõ chi phí, lịch hẹn và chính sách hủy buổi' },
 					{ title: 'Có thỏa thuận bảo mật' },
 					{
-						title: 'Biết giới hạn năng lực và sẵn sàng chuyển ca',
+						title: 'Biết giới hạn năng lực chuyên môn và sẵn sàng chuyển ca',
 						detail: 'Họ sẵn lòng giới thiệu bạn đến người phù hợp hơn khi cần.'
 					},
 					{ title: 'Không hứa chữa khỏi chắc chắn' },
@@ -524,10 +519,9 @@ export const FOLDERS_DATA = [
 				title: 'Những câu nên hỏi trước khi bắt đầu',
 				desc: 'Bạn có thể hỏi thẳng. Một chuyên gia uy tín sẽ sẵn lòng trả lời.',
 				items: [
-					{ title: 'Anh/chị được đào tạo và hành nghề với tư cách nào?' },
+					{ title: 'Anh/chị được đào tạo và hành nghề với chức danh nào?' },
 					{ title: 'Anh/chị có kinh nghiệm với vấn đề của tôi không?' },
-					{ title: 'Phương pháp dự kiến là gì?' },
-					{ title: 'Phương pháp này có lợi ích và giới hạn nào?' },
+					{ title: 'Liệu pháp được sử dụng là gì, có lợi ích và giới hạn nào?' },
 					{ title: 'Bao lâu sẽ đánh giá lại tiến triển?' },
 					{ title: 'Bảo mật được áp dụng thế nào?' },
 					{ title: 'Trong trường hợp nào thông tin có thể phải được chia sẻ?' },
@@ -541,7 +535,7 @@ export const FOLDERS_DATA = [
 			},
 			{
 				id: 'dau-hieu-canh-bao',
-				title: 'Dấu hiệu cảnh báo',
+				title: 'Dấu hiệu cảnh báo về người hành nghề',
 				desc: 'Hãy cân nhắc tìm người khác nếu người hành nghề:',
 				tone: 'alert',
 				items: [
@@ -552,11 +546,11 @@ export const FOLDERS_DATA = [
 					},
 					{ title: 'Dùng một phương pháp cho tất cả mọi người' },
 					{
-						title: 'Khuyên bạn tự ý ngưng thuốc',
+						title: 'Khuyên tự ý ngưng thuốc',
 						detail: 'Chỉ bác sĩ mới được kê đơn hoặc điều chỉnh thuốc.'
 					},
 					{ title: 'Né tránh câu hỏi về bằng cấp' },
-					{ title: 'Không giải thích về bảo mật' },
+					{ title: 'Không giải thích bảo mật' },
 					{ title: 'Làm nhục, đe dọa hoặc ép buộc' },
 					{ title: 'Có hành vi tình dục hoặc tài chính với thân chủ' },
 					{ title: 'Ép thân chủ mua sản phẩm' },
