@@ -29,6 +29,24 @@
 			<p class="text-base text-text-subtle">{m.disorders_summary()}</p>
 			<!-- Up front rather than at the end: this page must not read as a self-diagnosis guide. -->
 			<p class="text-sm leading-relaxed text-text-subtle">{m.reader_disclaimer()}</p>
+
+			<nav aria-labelledby="disorders-toc-title" class="pt-2">
+				<h2 id="disorders-toc-title" class="text-sm font-semibold text-text-subtle">
+					{m.disorders_toc_title()}
+				</h2>
+				<ol class="mt-1 list-decimal pl-6 marker:text-text-subtle">
+					{#each data.groups as group (group.id)}
+						<li>
+							<a
+								href="#{group.id}"
+								class="inline-flex min-h-12 items-center text-base font-semibold text-primary underline underline-offset-4"
+							>
+								{group.title}
+							</a>
+						</li>
+					{/each}
+				</ol>
+			</nav>
 		</header>
 
 		{#each data.groups as group (group.id)}
